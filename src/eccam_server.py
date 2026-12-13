@@ -34,7 +34,7 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-APP_VERSION = "2.4.3"
+APP_VERSION = "2.4.4"
 try:  # fecha del instalador, la escribe windows/build.ps1
     from eccam_build import BUILD_DATE  # type: ignore[import-not-found]
 except ImportError:
@@ -181,6 +181,7 @@ def _app_browser() -> str | None:
 
 
 LAST_PAGE = 0.0  # última vez que una ventana de EC-Cam preguntó por actualizaciones
+LAST_LOAD = 0.0  # última vez que una ventana cargó la página (al abrirse o recargarse)
 
 
 def open_app_window(url: str) -> None:
@@ -296,6 +297,8 @@ class EcCamHandler(engine.Handler):
         parsed = urlsplit(self.path)
         path = parsed.path
         if path in ("/", "/index.html"):
+            global LAST_LOAD
+            LAST_LOAD = time.time()
             self.serve_web("index.en.html" if self._language() == "en" else "index.html")
             return
         if path in STATIC_FILES:
@@ -622,7 +625,9 @@ def main() -> int:
         # Tras actualizar: si la ventana vieja no se pudo cerrar, se recarga sola con esta versión;
         # solo abrir una nueva si en unos segundos ninguna se reporta.
         started = time.time()
-        threading.Timer(6, lambda: None if LAST_PAGE > started else open_app_window(local_url)).start()
+        # Antes bastaba con que la ventana vieja preguntara una vez; si luego se cerraba sola (o la cerrabas),
+        # no quedaba ninguna. Ahora solo se omite si la vieja de verdad se recargó con esta versión.
+        threading.Timer(10, lambda: None if LAST_LOAD > started else open_app_window(local_url)).start()
     elif config["open_browser_on_start"] and not args.no_browser:
         threading.Timer(1.0, open_app_window, args=(local_url,)).start()
     threading.Thread(target=_update_loop, name="eccam-update", daemon=True).start()

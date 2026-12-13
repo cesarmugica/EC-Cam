@@ -2,6 +2,10 @@
 
 Cada versión tiene su instalador en [Releases](https://github.com/cesarmugica/EC-Cam/releases). La fecha y hora de cada compilación aparecen dentro de la app, debajo del nombre EC-Cam.
 
+## 2.4.4 — La ventana vuelve a abrirse después de actualizar / The window reopens after updating
+- Después de actualizar, EC-Cam siempre vuelve a quedar con su ventana abierta. Antes, si la ventana vieja alcanzaba a avisar que seguía abierta y justo después se cerraba, ya no se abría ninguna (la app quedaba corriendo, pero sin ventana).
+- *EN:* After updating, EC-Cam always ends up with its window open again. Before, if the old window managed to report it was still open and closed right after, none opened (the app kept running, but without a window).
+
 ## 2.4.3 — Abrir y actualizar sin tropiezos / Opening and updating without hiccups
 - Ya no pueden quedar dos copias de EC-Cam abiertas al mismo tiempo en Windows: si ya hay una, al abrirla de nuevo solo se muestra su ventana. Antes la segunda abría el mismo puerto y las dos se repartían la ventana.
 - *EN:* Two copies of EC-Cam can no longer stay open at the same time on Windows: if one is already running, opening it again just shows its window. Before, the second one opened the same port and both shared the window.
