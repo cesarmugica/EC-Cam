@@ -11,6 +11,8 @@
 #endif
 
 [Setup]
+; Registro del instalador en %TEMP% (Setup Log …txt), para revisar si una actualización no termina
+SetupLogging=yes
 AppId={{6E7C2B1A-4F3D-4C8E-9A51-EC0CAA0F1E01}
 AppName=EC-Cam
 AppVersion={#AppVersion}
@@ -95,11 +97,21 @@ Filename: "{sys}\taskkill.exe"; Parameters: "/IM eccam-server.exe /F"; Flags: ru
 
 [Code]
 procedure CurStepChanged(CurStep: TSetupStep);
-var R: Integer;
+var R, I: Integer;
 begin
   { Detener una versión anterior antes de copiar archivos }
   if CurStep = ssInstall then
     Exec(ExpandConstant('{sys}\taskkill.exe'), '/IM eccam-server.exe /F', '', SW_HIDE, ewWaitUntilTerminated, R);
+    { Esperar a que de verdad se cierre (si estaba usando la tarjeta de video tarda unos segundos);
+      si no, sus archivos siguen ocupados, la actualización no se completa y la app no se vuelve a abrir. }
+    for I := 1 to 60 do
+    begin
+      Exec(ExpandConstant('{cmd}'), '/C tasklist /FI "IMAGENAME eq eccam-server.exe" /NH | find /I "eccam-server.exe" >NUL', '', SW_HIDE, ewWaitUntilTerminated, R);
+      if R <> 0 then Break;
+      if I mod 10 = 0 then
+        Exec(ExpandConstant('{sys}\taskkill.exe'), '/IM eccam-server.exe /F', '', SW_HIDE, ewWaitUntilTerminated, R);
+      Sleep(500);
+    end;
   { El idioma del instalador es el idioma inicial de la app (luego se cambia en la app) }
   if CurStep = ssPostInstall then
   begin

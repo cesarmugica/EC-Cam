@@ -2,6 +2,14 @@
 
 Cada versión tiene su instalador en [Releases](https://github.com/cesarmugica/EC-Cam/releases). La fecha y hora de cada compilación aparecen dentro de la app, debajo del nombre EC-Cam.
 
+## 2.4.3 — Abrir y actualizar sin tropiezos / Opening and updating without hiccups
+- Ya no pueden quedar dos copias de EC-Cam abiertas al mismo tiempo en Windows: si ya hay una, al abrirla de nuevo solo se muestra su ventana. Antes la segunda abría el mismo puerto y las dos se repartían la ventana.
+- *EN:* Two copies of EC-Cam can no longer stay open at the same time on Windows: if one is already running, opening it again just shows its window. Before, the second one opened the same port and both shared the window.
+- Al actualizar, el instalador espera a que EC-Cam termine de cerrarse antes de copiar los archivos nuevos. Si estaba usando la tarjeta de video tardaba unos segundos, la actualización no se completaba y no se volvía a abrir sola.
+- *EN:* When updating, the installer waits for EC-Cam to finish closing before copying the new files. If it was using the graphics card it took a few seconds, the update didn't complete and it didn't reopen by itself.
+- El registro ya no se llena de avisos cuando la ventana corta una petición (por ejemplo, al cerrarla o recargarla).
+- *EN:* The log no longer fills up with warnings when the window cuts a request (for example, when you close or reload it).
+
 ## 2.4.2 — Al actualizar ya no se queda la ventana vieja / Old window no longer stays after updating
 - Al darle **⬆ Actualizar**, la versión vieja se cierra sola en cuanto arranca el instalador y su ventana también se cierra. Si Edge no deja cerrarla, se recarga sola con la versión nueva y no se abre una segunda ventana.
 - *EN:* When you click **⬆ Update**, the old version closes as soon as the installer starts, and so does its window. If Edge doesn't allow closing it, it reloads with the new version and no second window opens.
